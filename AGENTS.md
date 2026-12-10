@@ -1,0 +1,20 @@
+# AGENTS.md: guillem-olalla.github.io
+
+Portfolio técnico público de Guillem: fichas de arquitectura de sistemas reales. GitHub Pages publica la rama `main` desde la raíz, así que cada fusión sale a internet en el momento.
+
+## Cómo se comprueba
+
+- No hay build ni dependencias: `index.html` lleva estilos y script en el mismo archivo. Se ve en local con `python -m http.server 8000` desde la raíz, en http://localhost:8000.
+- Un cambio se comprueba abriendo la página, no solo leyendo el diff: cada ficha, el pie con el enlace a `privacidad.html` y el ancho de móvil.
+- CI: `pr-con-issue.yml`, el check obligatorio de issue y trailers. El ruleset de `main` lo exige.
+
+## Qué no se toca
+
+- **Es texto de cara afuera:** se escribe con el tono de Guillem, y cada ficha describe el sistema real, no una propuesta. Una cifra o una afirmación técnica se comprueba en el repo del sistema antes de publicarla.
+- **Los repos de los sistemas son privados:** la página no enlaza a ninguno ni publica rutas, IPs, nombres de máquinas o datos de terceros.
+- **`privacidad.html`** es la política de privacidad de la app OAuth de mailagent, que exige Google: no se borra ni se mueve, y su contenido tiene que coincidir con lo que hace mailagent.
+- **El ruleset de `main`** lo administra Guillem.
+
+## Issues
+
+Las issues viven en guillem-olalla/AI-Brain: rama `<n>-slug` y trailers `Issue`, `Actor` y `Sesion` en cada commit. Abiertas sobre este repo: guillem-olalla/AI-Brain#49 (web de desarrollador que lo sustituye) y guillem-olalla/AI-Brain#64 (check html obligatorio).
