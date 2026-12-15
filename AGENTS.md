@@ -12,6 +12,7 @@ Portfolio técnico público de Guillem: fichas de arquitectura de sistemas reale
 
 - **Es texto de cara afuera:** se escribe con el tono de Guillem, y cada ficha describe el sistema real, no una propuesta. Una cifra o una afirmación técnica se comprueba en el repo del sistema antes de publicarla.
 - **Los repos de los sistemas son privados:** la página no enlaza a ninguno ni publica rutas, IPs, nombres de máquinas o datos de terceros.
+- **`registrar-apps.html`** (guillem-olalla/AI-Brain#23) registra las GitHub Apps de brAIn desde su manifiesto: no se enlaza desde el portfolio, lleva `noindex` y una CSP sin red (solo el formulario a github.com). Solo lleva nombres y permisos de las Apps. Su CSP fija el sha256 del `<style>` y del `<script>`: si cambia uno, se recalcula (el comentario de la cabecera dice cómo) y se prueba en ancho de móvil.
 - **`privacidad.html`** es la política de privacidad de la app OAuth de mailagent, que exige Google: no se borra ni se mueve, y su contenido tiene que coincidir con lo que hace mailagent.
 - **El ruleset de `main`** lo administra Guillem.
 
