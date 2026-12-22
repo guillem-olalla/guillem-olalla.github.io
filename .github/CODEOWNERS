@@ -12,3 +12,6 @@ skills/       @guillem-olalla
 .agents/      @guillem-olalla
 hooks/        @guillem-olalla
 git-hooks/    @guillem-olalla
+
+# La página que registra las GitHub Apps: sus permisos deciden qué puede hacer cada una (guillem-olalla/AI-Brain#190).
+registrar-apps.html    @guillem-olalla

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9hINxxTc3JyIpBs9KNzjgMWiVMhe/olw0gaRb4MJfQE='; style-src 'sha256-LdGLMmIY9+GkJQSl9U4sumHulPXppsctkLZ+EtU2EJI='; img-src data:; form-action https://github.com; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z7GMXH2HcDfsAquccOc12POG1FT+SatduO78FsgrpGo='; style-src 'sha256-13cvO+3xxAa6uK5IuFzwyGeqUkYSE4R0qq3X5FUa6Kk='; img-src data:; form-action https://github.com; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
 <title>Registrar las GitHub Apps de brAIn</title>
-<!-- guillem-olalla/AI-Brain#23. Sin scripts de terceros, sin analítica y sin peticiones de red: la CSP lo impone.
+<!-- guillem-olalla/AI-Brain#23 y guillem-olalla/AI-Brain#190. Sin scripts de terceros, sin analítica y sin peticiones de red: la CSP lo impone.
      La CSP lleva el sha256 del <style> y del <script> de abajo: si cambias uno, recalcula su hash con
      python3 -c "import base64,hashlib,sys;print(base64.b64encode(hashlib.sha256(sys.stdin.read().encode()).digest()).decode())"
      pasándole el texto exacto entre las etiquetas. -->
@@ -36,16 +36,21 @@ button:disabled{opacity:.45}
 textarea{width:100%;min-height:120px;font-family:var(--mono);font-size:14px;padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--wash);color:var(--ink);word-break:break-all}
 #salida{margin-top:18px}
 .oculto{display:none}
+summary{padding:12px 0;font-size:15px;color:var(--soft);cursor:pointer}
 footer{margin-top:28px;font-size:13px;color:var(--soft)}
 </style>
 </head>
 <body>
 <main>
 <h1>Registrar las GitHub Apps de brAIn</h1>
-<p>Tres botones, uno por App. Cada uno abre GitHub con la App ya rellena: privada, sin webhook y sin eventos. Allí pulsa <strong>Create GitHub App</strong> y GitHub te devuelve aquí.</p>
-<div class="aviso"><strong>Los códigos caducan en una hora.</strong> Registra las tres seguidas y lanza el run en cuanto tengas el texto. Los códigos se guardan solo en este navegador.</div>
+<p>Un botón por App. Cada uno abre GitHub con la App ya rellena: privada, sin webhook y sin eventos. Allí pulsa <strong>Create GitHub App</strong> y GitHub te devuelve aquí.</p>
+<div class="aviso"><strong>Los códigos caducan en una hora.</strong> Registra las dos nuevas seguidas y lanza el run en cuanto tengas el texto. Los códigos se guardan solo en este navegador.</div>
 <p id="vuelta" class="estado" role="status"></p>
 <div id="apps"></div>
+<details id="hechas">
+<summary>Ya registradas: solo si hay que repetir una</summary>
+<div id="apps-hechas"></div>
+</details>
 <section id="salida" class="app oculto">
 <h2>Texto para el run</h2>
 <p id="faltan" class="para"></p>
@@ -59,7 +64,8 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
 <footer>Página de uso interno de Guillem Olalla. Solo envía datos a github.com cuando pulsas un botón de registro.</footer>
 </main>
 <script>"use strict";
-// Registro de las GitHub Apps de brAIn desde su manifiesto (guillem-olalla/AI-Brain#23).
+// Registro de las GitHub Apps de brAIn desde su manifiesto (guillem-olalla/AI-Brain#23 y guillem-olalla/AI-Brain#190).
+// Los permisos de cada una son los de su ADR y ninguno más. `hecha`: ya registrada, no se pide ni se cuenta como pendiente.
 // Docs: https://docs.github.com/apps/sharing-github-apps/registering-a-github-app-from-a-manifest
 // Sin peticiones de red: el formulario va a github.com por POST y la vuelta trae ?code=…&state=…
 (function () {
@@ -68,12 +74,14 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
   var HORA = 60 * 60 * 1000; // el código caduca a la hora
   var EJECUTAR = "https://github.com/guillem-olalla/AI-Brain/actions/workflows/aplicar-ajustes.yml";
   var APPS = [
-    {nombre: "brain-agentes", permisos: {metadata: "read", contents: "write", pull_requests: "write", issues: "write", checks: "read", statuses: "read"}},
-    {nombre: "brain-escritora", permisos: {metadata: "read", contents: "write", pull_requests: "write", issues: "write", checks: "write", statuses: "read"}},
-    {nombre: "brain-vps-go", permisos: {metadata: "read", contents: "write"}}
+    {nombre: "brain-guardiana", permisos: {metadata: "read", administration: "write"}},
+    {nombre: "brain-alta", permisos: {metadata: "read", checks: "read", contents: "write", pull_requests: "write", workflows: "write"}},
+    {nombre: "brain-agentes", hecha: true, permisos: {metadata: "read", contents: "write", pull_requests: "write", issues: "write", checks: "read", statuses: "read"}},
+    {nombre: "brain-escritora", hecha: true, permisos: {metadata: "read", contents: "write", pull_requests: "write", issues: "write", checks: "write", statuses: "read"}},
+    {nombre: "brain-vps-go", hecha: true, permisos: {metadata: "read", contents: "write"}}
   ];
   var NOMBRES_PERMISO = {metadata: "Metadata", contents: "Contents", pull_requests: "Pull requests", issues: "Issues",
-    checks: "Checks", statuses: "Commit statuses"};
+    checks: "Checks", statuses: "Commit statuses", administration: "Administration", workflows: "Workflows"};
   var NIVEL = {read: "Read-only", write: "Read and write"};
 
   function leer() {
@@ -144,8 +152,8 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
   function pintar() {
     var d = leer();
     guardar(d);
-    var lista = document.getElementById("apps");
-    lista.textContent = "";
+    document.getElementById("apps").textContent = "";
+    document.getElementById("apps-hechas").textContent = "";
     APPS.forEach(function (app) {
       var caja = el("section", "app");
       caja.appendChild(el("h2", "", app.nombre));
@@ -179,16 +187,16 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
         f.action = "https://github.com/settings/apps/new?state=" + s;
       });
       caja.appendChild(f);
-      lista.appendChild(caja);
+      document.getElementById(app.hecha ? "apps-hechas" : "apps").appendChild(caja);
     });
 
     var hechos = APPS.filter(function (a) { return d.codigos[a.nombre]; });
     var salida = document.getElementById("salida");
     salida.classList.toggle("oculto", hechos.length === 0);
-    var faltan = APPS.filter(function (a) { return !d.codigos[a.nombre]; }).map(function (a) { return a.nombre; });
+    var faltan = APPS.filter(function (a) { return !a.hecha && !d.codigos[a.nombre]; }).map(function (a) { return a.nombre; });
     document.getElementById("faltan").textContent = faltan.length
       ? "Faltan: " + faltan.join(", ") + ". Si solo repites una App, copia el texto con la que tengas."
-      : "Tienes los tres códigos.";
+      : "Tienes los códigos de las dos nuevas.";
     document.getElementById("texto").value = hechos.map(function (a) { return a.nombre + "=" + d.codigos[a.nombre].code; }).join(" ");
   }
 
