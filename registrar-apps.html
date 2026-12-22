@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HmwCFvzNceOsLcx/a9EMbH/Sj+5Mpnjvui3tr3r9ilg='; style-src 'sha256-13cvO+3xxAa6uK5IuFzwyGeqUkYSE4R0qq3X5FUa6Kk='; img-src data:; form-action https://github.com; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z7GMXH2HcDfsAquccOc12POG1FT+SatduO78FsgrpGo='; style-src 'sha256-13cvO+3xxAa6uK5IuFzwyGeqUkYSE4R0qq3X5FUa6Kk='; img-src data:; form-action https://github.com; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
@@ -75,7 +75,7 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
   var EJECUTAR = "https://github.com/guillem-olalla/AI-Brain/actions/workflows/aplicar-ajustes.yml";
   var APPS = [
     {nombre: "brain-guardiana", permisos: {metadata: "read", administration: "write"}},
-    {nombre: "brain-alta", permisos: {metadata: "read", contents: "write", pull_requests: "write", workflows: "write"}},
+    {nombre: "brain-alta", permisos: {metadata: "read", checks: "read", contents: "write", pull_requests: "write", workflows: "write"}},
     {nombre: "brain-agentes", hecha: true, permisos: {metadata: "read", contents: "write", pull_requests: "write", issues: "write", checks: "read", statuses: "read"}},
     {nombre: "brain-escritora", hecha: true, permisos: {metadata: "read", contents: "write", pull_requests: "write", issues: "write", checks: "write", statuses: "read"}},
     {nombre: "brain-vps-go", hecha: true, permisos: {metadata: "read", contents: "write"}}
