@@ -1,5 +1,5 @@
 # Check obligatorio «PR con issue» y trailers (guillem-olalla/AI-Brain#55).
-# La lógica vive en guillem-olalla/revisor-action; aquí solo se llama por tag.
+# La lógica vive en guillem-olalla/revisor-action; aquí solo se llama, por SHA.
 name: pr-con-issue
 
 on:
@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   pr-con-issue:
-    uses: guillem-olalla/revisor-action/.github/workflows/pr-con-issue.yml@v2
+    uses: guillem-olalla/revisor-action/.github/workflows/pr-con-issue.yml@bb972d66998e3ae6bc8163dad295349dc2475a11
