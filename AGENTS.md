@@ -6,7 +6,9 @@ Portfolio técnico público de Guillem: fichas de arquitectura de sistemas reale
 
 - No hay build ni dependencias: `index.html` lleva estilos y script en el mismo archivo. Se ve en local con `python -m http.server 8000` desde la raíz, en http://localhost:8000.
 - Un cambio se comprueba abriendo la página, no solo leyendo el diff: cada ficha, el pie con el enlace a `privacidad.html` y el ancho de móvil.
-- CI: `pr-con-issue.yml`, el check obligatorio de issue y trailers. El ruleset de `main` lo exige.
+- CI, en cada PR: `pr-con-issue.yml`, el check obligatorio de issue y trailers, que exige el ruleset de `main`; y `html.yml`, con dos jobs. `html` falla si una página no es HTML válido o si un enlace interno o un ancla no existe (será obligatorio cuando el ruleset lo pida, guillem-olalla/AI-Brain#64). `enlaces externos (informativo)` avisa de las webs de fuera caídas y nunca bloquea.
+- La parte de HTML válido, en local y antes del push: `npm ci --prefix .github/html --ignore-scripts && .github/html/node_modules/.bin/html-validate --preset recommended .`. Los enlaces, con lychee (la versión y los argumentos están en `html.yml`).
+- Si html-validate se queja, se arregla la página; una regla solo se desactiva con su motivo escrito al lado.
 
 ## Qué no se toca
 
