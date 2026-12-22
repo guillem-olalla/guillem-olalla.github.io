@@ -1,0 +1,82 @@
+# Comprueba la web en cada PR, antes de que la fusión la publique (guillem-olalla/AI-Brain#64).
+#
+#   - html: HTML válido (html-validate, con sus reglas recomendadas) y enlaces internos y anclas (lychee sin red). Es el
+#     check que se hace obligatorio: su nombre no cambia y corre en todos los PR, sin filtro de rutas, porque un
+#     workflow que no se lanza por un filtro deja su check pendiente y bloquea el PR.
+#   - enlaces externos: lychee contra las webs de fuera. Avisa con una anotación y un resumen, y sale en verde aunque
+#     haya enlaces caídos: una web ajena no puede parar un PR.
+#
+# Versiones fijadas: actions por SHA (el comentario dice su tag), lychee por versión y html-validate, con todo lo que
+# instala, en .github/html/package-lock.json. Subir html-validate = cambiar package.json y rehacer el lock con
+# `npm install --package-lock-only --ignore-scripts` en esa carpeta.
+# Sin secretos: el token del workflow es de solo lectura y lychee no lo recibe (`token: ""`).
+# En local: AGENTS.md, «Cómo se comprueba».
+name: html
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Instalar html-validate
+        run: npm ci --prefix .github/html --ignore-scripts --no-audit --no-fund
+      - name: HTML válido
+        run: .github/html/node_modules/.bin/html-validate --preset recommended .
+      # Aunque falle el paso de antes, para ver todos los errores en una sola pasada.
+      # --remap: un enlace a esta web con la URL completa se busca en el PR, no en lo que ya está publicado.
+      - name: Enlaces internos y anclas
+        if: ${{ !cancelled() }}
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8  # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          token: ""
+          args: >-
+            --offline --include-fragments --index-files index.html --no-progress
+            --root-dir '${{ github.workspace }}'
+            --remap '^https?://guillem-olalla\.github\.io/?(.*)$ file://${{ github.workspace }}/$1'
+            './**/*.html'
+
+  externos:
+    name: enlaces externos (informativo)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      # continue-on-error en el paso: si hay enlaces caídos o lychee no responde a tiempo, el job sigue en verde.
+      - name: Enlaces externos
+        id: lychee
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8  # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          token: ""
+          args: >-
+            --scheme https --scheme http --no-progress
+            --exclude '^https?://guillem-olalla\.github\.io'
+            './**/*.html'
+      - name: Avisar si hay enlaces externos caídos
+        if: steps.lychee.outcome == 'failure'
+        env:
+          CODIGO: ${{ steps.lychee.outputs.exit_code }}
+        run: |
+          if [ "$CODIGO" = "2" ]; then
+            echo "::warning title=Enlaces externos caídos::Hay enlaces a otras webs que no responden bien. La lista está en el resumen de este run. No bloquea el PR."
+          else
+            echo "::warning title=Enlaces externos sin comprobar::lychee no ha terminado (código ${CODIGO:-ninguno}). No bloquea el PR."
+          fi

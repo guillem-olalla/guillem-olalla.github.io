@@ -12,3 +12,6 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+# Dependencias del check html (.github/html)
+node_modules/
