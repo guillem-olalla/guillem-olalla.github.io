@@ -57,6 +57,7 @@ body{
 }
 .rail button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .rail .railnote{padding:18px 20px 0;font-size:11.5px;color:var(--dim);line-height:1.5}
+.rail .railnote a{color:var(--ink)}
 
 /* ---- content ---- */
 main{padding:34px 44px 90px;min-width:0}
@@ -67,6 +68,8 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 h2{font-size:17px;font-weight:600;margin:32px 0 12px;letter-spacing:-.01em}
 h3{font-size:13.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
 p{max-width:68ch}
+.sep10{margin-top:10px}
+.sep14{margin-top:14px}
 .lede{font-size:16.5px;color:var(--ink-soft);margin-top:10px;max-width:66ch}
 
 .head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;
@@ -158,16 +161,16 @@ li b{font-weight:600}
     <span>Portfolio técnico · nov 2026</span>
   </div>
   <nav id="nav">
-    <button data-p="mapa" aria-current="true">Mapa del ecosistema<small>cómo encaja todo</small></button>
-    <button data-p="mailagent">mailagent<small>clasificación de correo</small></button>
-    <button data-p="brain">brAIn + MCP<small>infraestructura</small></button>
-    <button data-p="jobradar">job-radar<small>autopilot de candidaturas</small></button>
-    <button data-p="fundaimental">FundAImental<small>SaaS de análisis</small></button>
-    <button data-p="dossier">Agente de dossiers<small>el prompt núcleo</small></button>
-    <button data-p="polymarket">Pipeline de mercado<small>scoring y validación</small></button>
-    <button data-p="n8n">Reconstrucción n8n<small>seco en marcha</small></button>
+    <button type="button" data-p="mapa" aria-current="true">Mapa del ecosistema<small>cómo encaja todo</small></button>
+    <button type="button" data-p="mailagent">mailagent<small>clasificación de correo</small></button>
+    <button type="button" data-p="brain">brAIn + MCP<small>infraestructura</small></button>
+    <button type="button" data-p="jobradar">job-radar<small>autopilot de candidaturas</small></button>
+    <button type="button" data-p="fundaimental">FundAImental<small>SaaS de análisis</small></button>
+    <button type="button" data-p="dossier">Agente de dossiers<small>el prompt núcleo</small></button>
+    <button type="button" data-p="polymarket">Pipeline de mercado<small>scoring y validación</small></button>
+    <button type="button" data-p="n8n">Reconstrucción n8n<small>seco en marcha</small></button>
   </nav>
-  <div class="railnote">Los repos son privados. Cada ficha describe arquitectura real, no una propuesta. Encantado de hacer un walkthrough de cualquiera de ellos.<br><br><a href="https://linkedin.com/in/guillem-olalla" style="color:var(--ink)">linkedin.com/in/guillem-olalla</a></div>
+  <div class="railnote">Los repos son privados. Cada ficha describe arquitectura real, no una propuesta. Encantado de hacer un walkthrough de cualquiera de ellos.<br><br><a href="https://linkedin.com/in/guillem-olalla">linkedin.com/in/guillem-olalla</a></div>
 </aside>
 
 <main>
@@ -339,7 +342,7 @@ li b{font-weight:600}
     <div><b>+100</b><span>tests, que corren también al construir la imagen</span></div>
     <div><b>0 €</b><span>coste de clasificación</span></div>
   </div>
-  <p style="margin-top:14px">Las cifras salen de la suite y de una prueba con un n8n temporal contra un Gmail simulado. Las de la bandeja real llegarán con la medida del seco. Esa prueba no medía la cuota de Gmail: el límite por minuto apareció el primer día sobre la bandeja real, y ahora lo comprueba un test. La primera versión archivó unos 15.000 correos del backlog.</p>
+  <p class="sep14">Las cifras salen de la suite y de una prueba con un n8n temporal contra un Gmail simulado. Las de la bandeja real llegarán con la medida del seco. Esa prueba no medía la cuota de Gmail: el límite por minuto apareció el primer día sobre la bandeja real, y ahora lo comprueba un test. La primera versión archivó unos 15.000 correos del backlog.</p>
 
   <div class="pull">
     <h3>Por qué esto es un embudo de WhatsApp con otro canal</h3>
@@ -511,7 +514,7 @@ li b{font-weight:600}
 
   <h2>El verificador: de sí o no a cuatro categorías</h2>
   <p>La primera versión le preguntaba a Jev, frase a frase, si cada afirmación estaba respaldada por los hechos. Sí o no. Comparando dos modelos de redacción, una carta decía que estaba acostumbrado a «leading a team, including regional management and suppliers». Mis hechos dicen interlocución con dirección regional y proveedores, no liderazgo. El sí o no la dejó pasar: el hecho existía, solo estaba inflado.</p>
-  <p style="margin-top:10px">Lo sustituí por una pregunta de cuatro opciones: habla del puesto, respaldada tal cual, exagera o deforma un hecho real, o no aparece en los hechos. Solo pasan las dos primeras, y solo si la probabilidad de respaldo llega a un umbral. Una sola frase que no pase manda el paquete entero a la cola. Esa frase se quedó como caso de regresión, en la suite y como caso obligatorio de la eval contra Jev real.</p>
+  <p class="sep10">Lo sustituí por una pregunta de cuatro opciones: habla del puesto, respaldada tal cual, exagera o deforma un hecho real, o no aparece en los hechos. Solo pasan las dos primeras, y solo si la probabilidad de respaldo llega a un umbral. Una sola frase que no pase manda el paquete entero a la cola. Esa frase se quedó como caso de regresión, en la suite y como caso obligatorio de la eval contra Jev real.</p>
 
   <h2>Decisiones que sostienen el sistema</h2>
   <div class="cols">
@@ -537,7 +540,7 @@ li b{font-weight:600}
     <div><b>8</b><span>candidaturas enviadas, ninguna en automático</span></div>
     <div><b>311</b><span>tests, sin red ni keys</span></div>
   </div>
-  <p style="margin-top:14px">A 7 de octubre de 2026, de la base del radar y de la suite. Corre desde el 29 de septiembre. Las otras 696 ofertas las descartaron las reglas sin gastar una llamada a un modelo, y hay 16 paquetes con el envío bloqueado: el escáner de honestidad los paró cuando corregí mis propias fuentes de hechos.</p>
+  <p class="sep14">A 7 de octubre de 2026, de la base del radar y de la suite. Corre desde el 29 de septiembre. Las otras 696 ofertas las descartaron las reglas sin gastar una llamada a un modelo, y hay 16 paquetes con el envío bloqueado: el escáner de honestidad los paró cuando corregí mis propias fuentes de hechos.</p>
 
   <div class="pull">
     <h3>Lo que demuestra</h3>
@@ -583,7 +586,7 @@ li b{font-weight:600}
       </div>
     </div>
   </div>
-  <p style="margin-top:10px">Los tres stores son interfaces. Hoy van contra el sistema de archivos con auto-commit de git; mañana son Postgres con el mismo interfaz y sin tocar el resto. Esa es la parte que convierte un proyecto personal en algo multiusuario.</p>
+  <p class="sep10">Los tres stores son interfaces. Hoy van contra el sistema de archivos con auto-commit de git; mañana son Postgres con el mismo interfaz y sin tocar el resto. Esa es la parte que convierte un proyecto personal en algo multiusuario.</p>
 
   <h2>Piezas construidas</h2>
   <table>

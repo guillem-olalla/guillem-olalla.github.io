@@ -1,0 +1,8 @@
+{
+  "name": "check-html",
+  "private": true,
+  "description": "Versión fijada de html-validate para .github/workflows/html.yml. No es parte de la web.",
+  "devDependencies": {
+    "html-validate": "11.30.0"
+  }
+}
