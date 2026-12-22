@@ -158,7 +158,7 @@ li b{font-weight:600}
 <aside class="rail">
   <div class="who">
     <b>Guillem Olalla</b>
-    <span>Portfolio técnico · nov 2026</span>
+    <span>Portfolio técnico · dic 2026</span>
   </div>
   <nav id="nav">
     <button type="button" data-p="mapa" aria-current="true">Mapa del ecosistema<small>cómo encaja todo</small></button>
@@ -168,9 +168,9 @@ li b{font-weight:600}
     <button type="button" data-p="fundaimental">FundAImental<small>SaaS de análisis</small></button>
     <button type="button" data-p="dossier">Agente de dossiers<small>el prompt núcleo</small></button>
     <button type="button" data-p="polymarket">Pipeline de mercado<small>scoring y validación</small></button>
-    <button type="button" data-p="n8n">Reconstrucción n8n<small>seco en marcha</small></button>
+    <button type="button" data-p="n8n">mailagent en n8n<small>en producción</small></button>
   </nav>
-  <div class="railnote">Los repos son privados. Cada ficha describe arquitectura real, no una propuesta. Encantado de hacer un walkthrough de cualquiera de ellos.<br><br><a href="https://linkedin.com/in/guillem-olalla">linkedin.com/in/guillem-olalla</a></div>
+  <div class="railnote">Casi todos los repos son privados; revisor-action y atlas son públicos. Cada ficha describe arquitectura real, no una propuesta. Encantado de hacer un walkthrough de cualquiera de ellos.<br><br><a href="https://linkedin.com/in/guillem-olalla">linkedin.com/in/guillem-olalla</a></div>
 </aside>
 
 <main>
@@ -185,8 +185,8 @@ li b{font-weight:600}
   </div>
 
   <div class="num">
-    <div><b>~9 meses</b><span>desde la primera línea de código</span></div>
-    <div><b>9 repos</b><span>privados, 6 con revisor automático</span></div>
+    <div><b>~1 año</b><span>desde la primera línea de código</span></div>
+    <div><b>11 repos</b><span>con un check obligatorio en cada PR</span></div>
     <div><b>1 VPS</b><span>Hetzner, Ubuntu 24.04, Docker</span></div>
     <div><b>0 puertos</b><span>abiertos en la IP pública</span></div>
   </div>
@@ -226,9 +226,9 @@ li b{font-weight:600}
 
     <div class="tier">Control de calidad</div>
     <div class="maprow">
-      <div class="node"><b>revisor-action</b><em>GitHub Actions · composite action privada</em></div>
+      <div class="node"><b>revisor-action</b><em>GitHub Actions · composite action pública</em></div>
       <div class="arrow">→</div>
-      <div class="node soft"><b>Veredicto en cada PR</b><em>6 repos</em></div>
+      <div class="node soft"><b>Check obligatorio en cada PR</b><em>11 repos</em></div>
     </div>
   </div>
 
@@ -259,16 +259,16 @@ li b{font-weight:600}
   <div class="head">
     <div>
       <h1>mailagent</h1>
-      <p class="lede">Clasifica mi bandeja de Gmail en una taxonomía de etiquetas con reglas explícitas, sin modelo. n8n orquesta y decide un servicio propio, aislado y sin credenciales. Hoy corre en seco: anota qué haría con cada correo sin tocar ninguno.</p>
+      <p class="lede">Clasifica mi bandeja de Gmail en una taxonomía de etiquetas con reglas explícitas, sin modelo. n8n orquesta y decide un servicio propio, aislado y sin credenciales. Está en producción desde el 26 de noviembre de 2026: etiqueta y archiva mi correo cada 15 minutos.</p>
     </div>
-    <div class="state live">en seco sobre mi correo</div>
+    <div class="state live">en producción</div>
   </div>
 
   <div class="meta">
     <div><span>Repo</span><code>guillem-olalla/mailagent</code></div>
     <div><span>Stack</span>Python 3.12 (biblioteca estándar y PyYAML), n8n, API de Gmail</div>
     <div><span>Despliegue</span>Docker en el VPS, red interna sin salida a internet</div>
-    <div><span>Alcance OAuth</span><code>gmail.metadata</code> en seco, <code>gmail.modify</code> en producción</div>
+    <div><span>Alcance OAuth</span><code>gmail.modify</code>, para etiquetar y archivar</div>
   </div>
 
   <h2>El problema</h2>
@@ -279,23 +279,23 @@ li b{font-weight:600}
     <div class="flow">
       <div class="node"><b>Cada 15 minutos</b><em>n8n · fuera de la franja de 7 a 8</em></div>
       <div class="arrow">→</div>
-      <div class="node"><b>Recorre la bandeja</b><em>paginando con pageToken</em></div>
+      <div class="node"><b>Comprueba las etiquetas</b><em>si falta una, para sin escribir</em></div>
       <div class="arrow">→</div>
-      <div class="node"><b>Pendientes</b><em>el registro dice qué ids son nuevos</em></div>
+      <div class="node"><b>Lista lo nuevo</b><em>in:inbox -label:Processat · hasta 50</em></div>
     </div>
     <div class="flow">
       <div class="node"><b>Lee cabeceras</b><em>solo From y Subject</em></div>
       <div class="arrow">→</div>
       <div class="node key"><b>clasificador</b><em>reglas de categories.yaml · coste cero</em></div>
       <div class="arrow">→</div>
-      <div class="node"><b>Registro</b><em>una decisión por correo · 30 días</em></div>
+      <div class="node"><b>Registro</b><em>antes de escribir · para poder deshacer</em></div>
     </div>
-    <div class="branchlabel">en producción, cuando el seco pase el umbral</div>
+    <div class="branchlabel">según la decisión</div>
     <div class="branch">
       <div class="flow">
         <div class="node"><b>Etiqueta y archiva</b><em>ids resueltos con labels.list</em></div>
         <div class="arrow">→</div>
-        <div class="node"><b>Marca Processat</b><em>in:inbox -label:Processat</em></div>
+        <div class="node"><b>Marca Processat</b><em>no se vuelve a leer</em></div>
       </div>
       <div class="flow">
         <div class="node soft"><b>Lo que no casa va a Revisar</b><em>se queda en la bandeja, no se adivina</em></div>
@@ -308,9 +308,10 @@ li b{font-weight:600}
     <thead><tr><th>Pieza</th><th>Responsabilidad</th></tr></thead>
     <tbody>
       <tr><td><code>clasificador/reglas.py</code></td><td>Carga y valida <code>categories.yaml</code>. <code>decidir()</code> devuelve la etiqueta, si archiva, qué regla casó y qué etiquetas poner y quitar.</td></tr>
-      <tr><td><code>clasificador/registro.py</code></td><td>Registro de decisiones: un JSONL por día, modo 600, borrado a los 30 días y deduplicado por id.</td></tr>
-      <tr><td><code>clasificador/servidor.py</code></td><td>Servicio HTTP en la red interna, sin credenciales: <code>/pendientes</code>, <code>/clasificar</code> y <code>/salud</code>.</td></tr>
-      <tr><td><code>n8n/mailagent-seco.json</code></td><td>El flujo en seco. Solo lee.</td></tr>
+      <tr><td><code>clasificador/registro.py</code></td><td>Registro de decisiones: un JSONL por día, modo 600, borrado a los 30 días. En producción no guarda ni remitente ni asunto, solo lo necesario para deshacer.</td></tr>
+      <tr><td><code>clasificador/servidor.py</code></td><td>Servicio HTTP en la red interna, sin credenciales. Recibe lo que n8n ya ha leído y devuelve decisiones.</td></tr>
+      <tr><td><code>n8n/mailagent-produccion.json</code></td><td>El flujo que corre cada 15 minutos.</td></tr>
+      <tr><td><code>n8n/mailagent-deshacer.json</code></td><td>Quita lo que puso producción y devuelve el correo a la bandeja. Solo a mano.</td></tr>
       <tr><td><code>tests/test_flujos.py</code></td><td>El guardián: lee el JSON de cada flujo y falla si puede borrar, enviar o leer algo más que cabeceras.</td></tr>
       <tr><td><code>evaluacion/medir.py</code></td><td>Exporta una muestra de 100 decisiones para marcarla a mano y saca la precisión y la matriz de confusión.</td></tr>
       <tr><td><code>config/categories.yaml</code></td><td>Fuente única de verdad: taxonomía, reglas y política de archivado. Fuera del repo, porque lleva datos de terceros.</td></tr>
@@ -321,7 +322,7 @@ li b{font-weight:600}
   <div class="cols">
     <div>
       <ul>
-        <li><b>Solo reglas, sin modelo.</b> La primera versión, en Python, ya enseñó que una bandeja real viene de un conjunto repetido de remitentes. Lo que las reglas no colocan va a Revisar. Si esa cola necesita un modelo, lo dirán los datos del seco.</li>
+        <li><b>Solo reglas, sin modelo.</b> La primera versión, en Python, ya enseñó que una bandeja real viene de un conjunto repetido de remitentes. Lo que las reglas no colocan va a Revisar. La primera semana fue el 29 %, y un tercio de eso, por una regla que lo pide así.</li>
         <li><b>Fuente única de verdad.</b> Taxonomía, reglas y archivado viven en un solo yaml. El orden de las reglas codifica la prioridad: gana la primera que casa. Cambiar el comportamiento no toca código.</li>
         <li><b>Comparación de dominios por límites.</b> Corrigió un fallo real: la comparación por subcadena mandaba <code>news.arcteryx.com</code> a Social porque contiene <code>x.com</code>. Ahora compara <code>remitente == regla</code> o <code>remitente.endswith("." + regla)</code>.</li>
       </ul>
@@ -330,19 +331,19 @@ li b{font-weight:600}
       <ul>
         <li><b>Aislado por construcción.</b> El clasificador no tiene credenciales ni acceso a Gmail. Corre sin root, sin puertos, con el sistema de archivos en solo lectura y en una red de Docker sin salida a internet. El despliegue falla si el contenedor llega a internet o puede escribir en disco, y también si corre como root.</li>
         <li><b>Los permisos, por test.</b> <code>gmail.modify</code> dejaría enviar correo o leer el cuerpo, entre otras cosas. El guardián lo impide en el JSON de cada flujo, antes de que llegue a n8n.</li>
-        <li><b>Umbral antes de escribir.</b> Producción solo arranca con una precisión de 95 % o más y cero errores en Seguretat y Finances, medidos sobre 100 decisiones marcadas a mano. El primer lote es de 20, con una prueba de deshacer.</li>
+        <li><b>Umbral antes de escribir.</b> Producción no arrancó hasta medir 99 decisiones marcadas a mano: 100 % de acierto, con el umbral en 95 % y cero errores en Seguretat y Finances. El primer lote fue de 20, revisado entero, con una prueba de deshacer.</li>
       </ul>
     </div>
   </div>
 
   <h2>Resultado</h2>
   <div class="num">
-    <div><b>0</b><span>diferencias con el motor de la primera versión en 20.000 casos</span></div>
-    <div><b>650</b><span>correos en la prueba de extremo a extremo, sin releer ninguno</span></div>
-    <div><b>+100</b><span>tests, que corren también al construir la imagen</span></div>
+    <div><b>1.225</b><span>correos en la primera semana</span></div>
+    <div><b>647</b><span>ejecuciones, ninguna fallida</span></div>
+    <div><b>100 %</b><span>de acierto en 99 decisiones revisadas a mano</span></div>
     <div><b>0 €</b><span>coste de clasificación</span></div>
   </div>
-  <p class="sep14">Las cifras salen de la suite y de una prueba con un n8n temporal contra un Gmail simulado. Las de la bandeja real llegarán con la medida del seco. Esa prueba no medía la cuota de Gmail: el límite por minuto apareció el primer día sobre la bandeja real, y ahora lo comprueba un test. La primera versión archivó unos 15.000 correos del backlog.</p>
+  <p class="sep14">Del registro de producción, del 26 de noviembre al 3 de diciembre de 2026. De esos correos, 1.105 eran el atraso del primer día; después llegan unos 18 al día. El límite por minuto de Gmail apareció el primer día sobre la bandeja real, cuando aún corría en seco, y ahora lo comprueba un test. La primera versión archivó unos 15.000 correos del backlog.</p>
 
   <div class="pull">
     <h3>Por qué esto es un embudo de WhatsApp con otro canal</h3>
@@ -481,18 +482,18 @@ li b{font-weight:600}
       <div class="arrow">→</div>
       <div class="node key"><b>Escáner de honestidad</b><em>código · bloquea el envío</em></div>
     </div>
-    <div class="branchlabel">si una frase no pasa o el escáner salta</div>
+    <div class="branchlabel">si el escáner salta</div>
     <div class="branch">
       <div class="flow">
-        <div class="node soft"><b>Cola de revisión</b><em>con el motivo, no se adivina</em></div>
+        <div class="node soft"><b>Bloqueado</b><em>con el motivo, hasta regenerarlo</em></div>
       </div>
     </div>
     <div class="flow">
-      <div class="node"><b>Mi aprobación</b><em>modo approve por defecto</em></div>
+      <div class="node"><b>Página «Hoy»</b><em>una tarjeta por oferta</em></div>
       <div class="arrow">→</div>
-      <div class="node"><b>Formulario con Playwright</b><em>Greenhouse · Lever · Ashby</em></div>
+      <div class="node"><b>Extensión de Edge</b><em>rellena el formulario · adjunta el CV</em></div>
       <div class="arrow">→</div>
-      <div class="node"><b>Enviada</b><em>solo si aparece la confirmación</em></div>
+      <div class="node"><b>Enviar</b><em>lo pulso siempre yo</em></div>
     </div>
   </div>
 
@@ -506,15 +507,15 @@ li b{font-weight:600}
       <tr><td><code>policy.py</code></td><td>Nota y tier a partir de las respuestas tipadas de Jev sobre la oferta. Jev da los hechos; la puntuación es código.</td></tr>
       <tr><td><code>package.py</code></td><td>Claude redacta el paquete con las reglas de CV-Agent. Jev verifica cada frase contra los hechos.</td></tr>
       <tr><td><code>honesty.py</code></td><td>Escáner por texto, sin modelo. Un hallazgo bloquea el envío hasta regenerar el paquete.</td></tr>
-      <tr><td><code>apply.py</code></td><td>Rellena el formulario con Playwright. Sin login, sin crear cuentas y sin resolver CAPTCHAs.</td></tr>
-      <tr><td><code>review.py</code></td><td>Cola de revisión: aprobar, editar, rechazar o abrir el formulario relleno para que lo envíe yo.</td></tr>
-      <tr><td><code>budget.py</code></td><td>Tope de gasto mensual sobre el coste medido de cada llamada, no sobre una estimación.</td></tr>
+      <tr><td><code>extension/</code></td><td>Extensión de Edge: rellena el formulario abierto con el plan del servidor y aprende de mis correcciones. Nunca envía ni toca CAPTCHAs o contraseñas.</td></tr>
+      <tr><td><code>review.py</code></td><td>La interfaz: «Hoy», «Enviadas», «Resultados» y preferencias.</td></tr>
+      <tr><td><code>budget.py</code></td><td>Gasto real de cada llamada, medido y no estimado.</td></tr>
     </tbody>
   </table>
 
   <h2>El verificador: de sí o no a cuatro categorías</h2>
   <p>La primera versión le preguntaba a Jev, frase a frase, si cada afirmación estaba respaldada por los hechos. Sí o no. Comparando dos modelos de redacción, una carta decía que estaba acostumbrado a «leading a team, including regional management and suppliers». Mis hechos dicen interlocución con dirección regional y proveedores, no liderazgo. El sí o no la dejó pasar: el hecho existía, solo estaba inflado.</p>
-  <p class="sep10">Lo sustituí por una pregunta de cuatro opciones: habla del puesto, respaldada tal cual, exagera o deforma un hecho real, o no aparece en los hechos. Solo pasan las dos primeras, y solo si la probabilidad de respaldo llega a un umbral. Una sola frase que no pase manda el paquete entero a la cola. Esa frase se quedó como caso de regresión, en la suite y como caso obligatorio de la eval contra Jev real.</p>
+  <p class="sep10">Lo sustituí por una pregunta de cuatro opciones: habla del puesto, respaldada tal cual, exagera o deforma un hecho real, o no aparece en los hechos. Solo pasan las dos primeras, y solo si la probabilidad de respaldo llega a un umbral. La frase que no pasa se quita sola, y si el texto se queda cojo no sale. La frase de aquella carta se quedó como caso de regresión, en la suite y como caso obligatorio de la eval contra Jev real.</p>
 
   <h2>Decisiones que sostienen el sistema</h2>
   <div class="cols">
@@ -526,25 +527,25 @@ li b{font-weight:600}
     </div>
     <div>
       <ul>
-        <li><b>Envío graduado, impuesto por código.</b> El modo por defecto pide mi aprobación. El automático se niega hasta 20 candidaturas aprobadas sin ninguna edición, y una edición reinicia la cuenta.</li>
-        <li><b>Sin atajos.</b> LinkedIn e Indeed solo sirven para descubrir. Un formulario con login, creación de cuenta o CAPTCHA visible va a la cola con el paquete listo, sin intentarlo. Un test falla si aparece en el código un plugin stealth o un user agent falseado.</li>
+        <li><b>El envío es mío.</b> La primera versión podía enviar sola tras 20 aprobaciones sin editar. La cambié por una extensión que rellena y se para: el último clic lo doy yo en la web de la empresa.</li>
+        <li><b>Sin atajos.</b> LinkedIn e Indeed solo sirven para descubrir. Un formulario con login, creación de cuenta o CAPTCHA visible lo resuelvo yo a mano. Un test falla si aparece en el código un plugin stealth o un user agent falseado.</li>
       </ul>
     </div>
   </div>
 
   <h2>Resultado</h2>
   <div class="num">
-    <div><b>812</b><span>ofertas en memoria</span></div>
-    <div><b>116</b><span>puntuadas por Jev</span></div>
-    <div><b>24</b><span>ofertas con paquete generado</span></div>
-    <div><b>8</b><span>candidaturas enviadas, ninguna en automático</span></div>
-    <div><b>311</b><span>tests, sin red ni keys</span></div>
+    <div><b>1.335</b><span>ofertas en memoria</span></div>
+    <div><b>1.180</b><span>descartadas por reglas, a coste cero</span></div>
+    <div><b>155</b><span>puntuadas por Jev</span></div>
+    <div><b>49</b><span>paquetes generados</span></div>
+    <div><b>+900</b><span>tests, sin red ni keys</span></div>
   </div>
-  <p class="sep14">A 7 de octubre de 2026, de la base del radar y de la suite. Corre desde el 29 de septiembre. Las otras 696 ofertas las descartaron las reglas sin gastar una llamada a un modelo, y hay 16 paquetes con el envío bloqueado: el escáner de honestidad los paró cuando corregí mis propias fuentes de hechos.</p>
+  <p class="sep14">Ofertas y paquetes a 20 de octubre de 2026, de la base del radar; tests a 22 de diciembre. Corre desde el 29 de septiembre. El escáner de honestidad ya ha parado paquetes míos: saltó cuando corregí mis propias fuentes de hechos.</p>
 
   <div class="pull">
     <h3>Lo que demuestra</h3>
-    <p>Un agente que actúa en mi nombre ante terceros, con la responsabilidad fuera del modelo: la verificación tiene una eval con umbral, la política tiene tests y el último clic es mío. El límite honesto es que es un sistema que uso yo, para mí, y el modo automático todavía no se ha activado.</p>
+    <p>Un agente que actúa en mi nombre ante terceros, con la responsabilidad fuera del modelo: la verificación tiene una eval con umbral, la política tiene tests y el último clic es mío. El límite honesto es que es un sistema que uso yo, para mí.</p>
   </div>
 </section>
 
@@ -738,14 +739,14 @@ li b{font-weight:600}
 <section class="panel" id="n8n">
   <div class="head">
     <div>
-      <h1>Reconstrucción de mailagent en n8n</h1>
-      <p class="lede">La versión nueva de mailagent: n8n orquesta y un servicio propio decide. El flujo en seco ya corre sobre mi correo. El de producción espera a que el seco pase el umbral.</p>
+      <h1>mailagent en n8n</h1>
+      <p class="lede">La versión actual de mailagent: n8n orquesta y un servicio propio decide. Corrió en seco sobre mi correo casi todo noviembre de 2026 y está en producción desde el día 26.</p>
     </div>
-    <div class="state">seco en marcha</div>
+    <div class="state live">en producción</div>
   </div>
 
   <h2>n8n orquesta, el código decide</h2>
-  <p>Primero lo diseñé como n8n con un nodo de código que llevara el clasificador dentro. Lo cambié antes de construirlo: las reglas habrían acabado en el JSON del flujo, que va al repo, y un nodo de código no se prueba con pytest. Ahora n8n pone el horario, las llamadas a Gmail, la paginación y los reintentos. La decisión es de un servicio con tests.</p>
+  <p>Primero lo diseñé como n8n con un nodo de código que llevara el clasificador dentro. Lo cambié antes de construirlo: las reglas habrían acabado en el JSON del flujo, que va al repo, y un nodo de código no se prueba con pytest. Ahora n8n pone el horario, las llamadas a Gmail y los lotes. La decisión es de un servicio con tests.</p>
 
   <div class="flow col">
     <div class="flow">
@@ -759,7 +760,7 @@ li b{font-weight:600}
 
   <h2>Lo que n8n puede hacer y lo que no</h2>
   <ul>
-    <li><b>Sin el nodo de Gmail de n8n.</b> Pide acceso total (<code>https://mail.google.com/</code>), que incluye borrar para siempre. Las llamadas van por HTTP Request con el permiso mínimo de cada fase.</li>
+    <li><b>Sin el nodo de Gmail de n8n.</b> Pide acceso total (<code>https://mail.google.com/</code>), que incluye borrar para siempre. Las llamadas van por HTTP Request con <code>gmail.modify</code>, que no deja borrar para siempre.</li>
     <li><b>Sin nodos de código.</b> Un test rechaza cualquier flujo con un nodo fuera de una lista corta.</li>
     <li><b>Las ejecuciones correctas no se guardan.</b> Llevan remitentes y asuntos. Solo quedan las que fallan.</li>
     <li><b>Solo en la tailnet.</b> n8n no tiene ningún puerto abierto en la IP pública.</li>
@@ -772,7 +773,7 @@ li b{font-weight:600}
   </ul>
 
   <h2>Dónde estoy</h2>
-  <p>Empecé con n8n en agosto de 2026 y hoy lo autoalojo en Docker en mi VPS. El flujo en seco corre sobre mi correo desde noviembre de 2026. El de producción todavía no existe: lo construiré cuando el seco pase el umbral. Lo que aún no tengo es un flujo grande corriendo en producción, y prefiero decirlo que adornarlo.</p>
+  <p>Empecé con n8n en agosto de 2026 y hoy lo autoalojo en Docker en mi VPS. El flujo de producción hizo 647 ejecuciones en su primera semana, sin ninguna fallida. Lo que aún no tengo es n8n conectado a un CRM o a las herramientas de un cliente, y prefiero decirlo que adornarlo.</p>
 </section>
 
 <footer class="foot"><a href="privacidad.html">Política de privacidad de mailagent</a></footer>

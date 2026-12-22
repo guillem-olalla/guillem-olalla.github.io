@@ -20,4 +20,4 @@ Portfolio técnico público de Guillem: fichas de arquitectura de sistemas reale
 
 ## Issues
 
-Las issues viven en guillem-olalla/AI-Brain: rama `<n>-slug` y trailers `Issue`, `Actor` y `Sesion` en cada commit. Abiertas sobre este repo: guillem-olalla/AI-Brain#49 (web de desarrollador que lo sustituye) y guillem-olalla/AI-Brain#64 (check html obligatorio).
+Las issues viven en guillem-olalla/AI-Brain: rama `<n>-slug` y trailers `Issue`, `Actor` y `Sesion` en cada commit. Abiertas sobre este repo: guillem-olalla/AI-Brain#49 (web de desarrollador que lo sustituye), guillem-olalla/AI-Brain#64 (check html obligatorio) y guillem-olalla/AI-Brain#210 (que las fichas no se queden atrás).

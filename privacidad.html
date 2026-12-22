@@ -48,18 +48,18 @@ a{color:var(--ink)}
 <div class="head">
   <h1>Política de privacidad de mailagent</h1>
   <p class="lede">mailagent es una herramienta personal. La he construido yo, Guillem Olalla, para ordenar mi propia bandeja de Gmail, y no la usa nadie más.</p>
-  <p class="fecha">Última actualización: 2 de noviembre de 2026</p>
+  <p class="fecha">Última actualización: 22 de diciembre de 2026</p>
 </div>
 
 <h2>Qué datos lee</h2>
-<p>Usa la API de Gmail solo sobre mi cuenta. Hoy tiene el permiso <code>gmail.metadata</code>, que da acceso a las cabeceras y las etiquetas de los correos, nunca al cuerpo ni a los adjuntos. De cada correo lee el remitente, el asunto, la fecha en que llegó y sus etiquetas.</p>
-<p>Más adelante usará <code>gmail.modify</code>, para poner etiquetas y archivar. Google permite con ese permiso más cosas, como enviar correo o mandarlo a la papelera. mailagent no las hace, y un test de su código falla si el flujo intenta llamar a cualquiera de esas funciones.</p>
+<p>Usa la API de Gmail solo sobre mi cuenta. Desde el 26 de noviembre de 2026 tiene el permiso <code>gmail.modify</code>, para poner etiquetas y archivar. De cada correo pide el remitente y el asunto, y usa también su identificador y sus etiquetas. No pide el cuerpo ni los adjuntos.</p>
+<p>Google permite con ese permiso más cosas, como leer el cuerpo, enviar correo o mandarlo a la papelera. mailagent no las hace, y un test de su código falla si el flujo intenta cualquiera de ellas.</p>
 
 <h2>Qué hace con ellos</h2>
 <p>Un servicio en un servidor mío decide la etiqueta de cada correo con reglas fijas, a partir del remitente y el asunto. Hoy no envía nada a ningún modelo de IA ni a ningún servicio externo. Si eso cambia, esta página cambiará antes.</p>
 
 <h2>Dónde se guardan</h2>
-<p>Cada decisión queda en un registro en ese servidor, al que solo accedo yo: el id del correo, lo que se ha leído de él, la etiqueta elegida y si se archiva. Se borra a los 30 días. El permiso de Google se guarda cifrado en el mismo servidor.</p>
+<p>Cada decisión queda en un registro en ese servidor, al que solo accedo yo: el identificador del correo, las etiquetas puestas y si se archiva, para poder deshacerlo. No guarda el remitente ni el asunto, y se borra a los 30 días. Si una ejecución falla, sus datos quedan 14 días en el historial de ese mismo servidor, para ver qué pasó. El permiso de Google se guarda cifrado en el mismo servidor.</p>
 
 <h2>Con quién se comparten</h2>
 <p>Con nadie. No se venden ni se usan para publicidad, y solo salen del servidor hacia la propia API de Google.</p>
